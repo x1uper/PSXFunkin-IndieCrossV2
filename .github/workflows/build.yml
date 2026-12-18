@@ -1,0 +1,64 @@
+name: Build PSXFunkin
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mipsel-linux-gnu g++-mipsel-linux-gnu \
+            binutils-mipsel-linux-gnu cmake g++ make unzip curl python3 \
+            ffmpeg pkg-config libavcodec-dev libavformat-dev libavutil-dev \
+            libswresample-dev libswscale-dev libtinyxml2-dev
+
+      - name: Download PsyQ
+        run: |
+          mkdir -p mips/psyq /tmp/psyq
+          curl -fL --retry 3 -o /tmp/psyq.zip \
+            http://psx.arthus.net/sdk/Psy-Q/psyq-4_7-converted-light.zip
+          unzip -q /tmp/psyq.zip -d /tmp/psyq
+          HDR=$(find /tmp/psyq -name libgpu.h | head -n1)
+          ROOT=$(dirname "$(dirname "$HDR")")
+          cp -r "$ROOT"/* mips/psyq/
+          test -f mips/psyq/include/libgpu.h
+
+      - name: Build mkpsxiso
+        run: |
+          git clone --depth 1 --recurse-submodules https://github.com/Lameguy64/mkpsxiso /tmp/mkpsxiso
+          cmake -S /tmp/mkpsxiso -B /tmp/mkpsxiso/build -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/mkpsxiso/build --config Release -j"$(nproc)"
+          sudo cmake --install /tmp/mkpsxiso/build
+          mkpsxiso -h >/dev/null || mkpsxiso 2>&1 | head -5
+
+      - name: Convert assets and compile
+        run: |
+          make -f Makefile.tools -j"$(nproc)"
+          make -f Makefile.assets -j"$(nproc)"
+          make -j"$(nproc)"
+
+      - name: Build disc image
+        run: |
+          if [ ! -f licensea.dat ]; then sed -i '/licensea.dat/d' funkin.xml; fi
+          mkpsxiso -y funkin.xml
+          ls -lh indie.bin indie.cue
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="build-${GITHUB_SHA::7}"
+          gh release create "$TAG" indie.bin indie.cue \
+            --title "PSXFunkin Indie Cross V2 ${GITHUB_SHA::7}" \
+            --notes "Build automatico de ${GITHUB_SHA}." \
+            --latest
