@@ -1,8 +1,8 @@
 TARGET = funkin
 TYPE = ps-exe
 
-SRCS = $(wildcard src/*.c) \
-       $(wildcard src/*/*.c) \
+SRCS = $(filter-out src/cr7/% src/characters/cristiano.c,$(wildcard src/*.c)) \
+       $(filter-out src/cr7/% src/characters/cristiano.c,$(wildcard src/*/*.c)) \
        $(wildcard src/*/*/*.c) \
        mips/common/crt0/crt0.s
 
