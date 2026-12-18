@@ -19,13 +19,13 @@
 
 //Charts
 static u8 cr7_cht_easy[] = {
-	#include "iso/chart/cr7-easy.json.cht.h"
+	#include "iso/songs/cr7/cr7-easy.json.cht.h"
 };
 static u8 cr7_cht_normal[] = {
-	#include "iso/chart/cr7.json.cht.h"
+	#include "iso/songs/cr7/cr7.json.cht.h"
 };
 static u8 cr7_cht_hard[] = {
-	#include "iso/chart/cr7-hard.json.cht.h"
+	#include "iso/songs/cr7/cr7-hard.json.cht.h"
 };
 
 static IO_Data cr7_cht[3] = {

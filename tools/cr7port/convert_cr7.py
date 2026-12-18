@@ -7,11 +7,11 @@ Usage (from the PSXFunkin repo root):
 
 Needs: Python 3.8+, Pillow, numpy
 Generates (already committed in this repo, only re-run if you change the art):
-    iso/cristiano/*.png (+ .png.txt)   opponent sprites (8bpp)
+    iso/characters/cristiano/*.png (+ .png.txt)   opponent sprites (8bpp)
     iso/cr7/back0.png   (+ .png.txt)   stadium background (8bpp)
     iso/cr7/hud1.png    (+ .png.txt)   health bar + BF/Cristiano icons (4bpp)
-    iso/chart/cr7*.json                charts (3 difficulties)
-    iso/music/cr7/*                    Inst/Voices + cr7.txt for funkinmuspak
+    iso/songs/cr7/cr7*.json                charts (3 difficulties)
+    iso/songs/cr7/*                    Inst/Voices + cr7.txt for funkinmuspak
     tools/cr7port/cristiano_frames.h   frame table used by src/character/cristiano.c
 """
 import json, os, re, shutil, sys
@@ -87,9 +87,9 @@ def convert_cristiano(scale=0.42):
         anim_seq[anim] = seq
 
     # pack per animation into 256x256 pages (simple shelf packer)
-    os.makedirs("iso/cristiano", exist_ok=True)
-    for f in os.listdir("iso/cristiano"):
-        os.remove(os.path.join("iso/cristiano", f))
+    os.makedirs("iso/characters/cristiano", exist_ok=True)
+    for f in os.listdir("iso/characters/cristiano"):
+        os.remove(os.path.join("iso/characters/cristiano", f))
     pages = []   # (name, [frame ids])
     counters = {}
     placed = {}  # frame id -> (page_name, x, y)
@@ -124,7 +124,7 @@ def convert_cristiano(scale=0.42):
             _, x, y = placed[f]
             sheet.paste(frame_imgs[f][1], (x, y))
         sheet = quantize_rgba(sheet, 256)
-        path = "iso/cristiano/%s.png" % pg["name"]
+        path = "iso/characters/cristiano/%s.png" % pg["name"]
         sheet.save(path)
         write_txt(path, 448, 256, 0, 481, 8)
         pg["size"] = (W, H)
@@ -241,11 +241,11 @@ def convert_hud():
 # ------------------------------------------------------------------ Chart + music
 def convert_chart_music():
     for src, dst in (("cr7-easy", "cr7-easy"), ("cr7", "cr7"), ("cr7-hard", "cr7-hard")):
-        shutil.copy(os.path.join(MODS, "data/cr7/%s.json" % src), "iso/chart/%s.json" % dst)
-    os.makedirs("iso/music/cr7", exist_ok=True)
+        shutil.copy(os.path.join(MODS, "data/cr7/%s.json" % src), "iso/songs/cr7/%s.json" % dst)
+    os.makedirs("iso/songs/cr7", exist_ok=True)
     for f in ("Inst.ogg", "Voices.ogg"):
-        shutil.copy(os.path.join(MODS, "songs/cr7", f), "iso/music/cr7/" + f)
-    with open("iso/music/cr7/cr7.txt", "w", newline="\r\n") as f:
+        shutil.copy(os.path.join(MODS, "songs/cr7", f), "iso/songs/cr7/" + f)
+    with open("iso/songs/cr7/cr7.txt", "w", newline="\r\n") as f:
         f.write('3\n"Inst.ogg" 1.0 0.0\n"Inst.ogg" 0.0 1.0\n"Voices.ogg" 0.5 0.5\n0\n')
 
 if __name__ == "__main__":

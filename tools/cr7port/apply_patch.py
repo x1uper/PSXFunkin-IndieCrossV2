@@ -59,13 +59,13 @@ def overlay_ld(s):
     return s[:j] + s[i:j].replace("week6", "cr7") + s[j:]
 
 def mk_tim(s):
-    s = rep(s, "\tiso/week7/back3.tim \\\n", "\tiso/week7/back3.tim \\\n\tiso/cr7/back0.tim \\\n\tiso/cr7/hud1.tim \\\n\tiso/cristiano/main.arc \\\n", "Makefile.tim list")
-    s = rep(s, "# Clucky\n", "# Cristiano (CR7)\niso/cristiano/main.arc: iso/cristiano/idle0.tim iso/cristiano/idle1.tim iso/cristiano/idle2.tim iso/cristiano/left.tim iso/cristiano/down.tim iso/cristiano/up.tim iso/cristiano/right.tim\n\n# Clucky\n", "Makefile.tim rule")
+    s = rep(s, "\tiso/week7/back3.tim \\\n", "\tiso/week7/back3.tim \\\n\tiso/cr7/back0.tim \\\n\tiso/cr7/hud1.tim \\\n\tiso/characters/cristiano/main.arc \\\n", "Makefile.tim list")
+    s = rep(s, "# Clucky\n", "# Cristiano (CR7)\niso/characters/cristiano/main.arc: iso/characters/cristiano/idle0.tim iso/characters/cristiano/idle1.tim iso/characters/cristiano/idle2.tim iso/characters/cristiano/left.tim iso/characters/cristiano/down.tim iso/characters/cristiano/up.tim iso/characters/cristiano/right.tim\n\n# Clucky\n", "Makefile.tim rule")
     return s
 
 def mk_toh(s):
     return rep(s, "\tsrc/iso/week4/hench.arc.h \\\n",
-        "\tsrc/iso/week4/hench.arc.h \\\n\tsrc/iso/cristiano/main.arc.h \\\n\tsrc/iso/chart/cr7-easy.json.cht.h \\\n\tsrc/iso/chart/cr7.json.cht.h \\\n\tsrc/iso/chart/cr7-hard.json.cht.h \\\n", "Makefile.toh")
+        "\tsrc/iso/week4/hench.arc.h \\\n\tsrc/iso/characters/cristiano/main.arc.h \\\n\tsrc/iso/songs/cr7/cr7-easy.json.cht.h \\\n\tsrc/iso/songs/cr7/cr7.json.cht.h \\\n\tsrc/iso/songs/cr7/cr7-hard.json.cht.h \\\n", "Makefile.toh")
 
 def mk_mus(s):
     return rep(s, "\tiso/music/thorns/thorns.mus\n", "\tiso/music/thorns/thorns.mus \\\n\tiso/music/cr7/cr7.mus\n", "Makefile.mus")

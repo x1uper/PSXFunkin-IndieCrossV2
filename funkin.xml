@@ -59,6 +59,10 @@
 				<file name = "3e.cht" type = "data" source = "iso/songs/knockout/knockout-easy.cht"/>
 				<file name = "3n.cht" type = "data" source = "iso/songs/knockout/knockout.cht"/>
 				<file name = "3h.cht" type = "data" source = "iso/songs/knockout/knockout-hard.cht"/>
+
+				<file name = "cr7e.cht" type = "data" source = "iso/songs/cr7/cr7-easy.cht"/>
+				<file name = "cr7n.cht" type = "data" source = "iso/songs/cr7/cr7.cht"/>
+				<file name = "cr7h.cht" type = "data" source = "iso/songs/cr7/cr7-hard.cht"/>
 			</dir>
 			<!-- Character assets -->
 			<dir name = "char">
@@ -68,6 +72,7 @@
 			
 				<!-- Dad assets -->
 				<file name = "dad.arc" type = "data" source = "iso/characters/dad/main.arc"/>
+				<file name = "cristiano.arc" type = "data" source = "iso/characters/cristiano/main.arc"/>
 
 				<!-- Girlfriend assets -->
 				<file name = "gf.arc" type = "data" source = "iso/characters/gf/main.arc"/>
